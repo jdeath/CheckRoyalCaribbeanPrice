@@ -58,7 +58,7 @@ from urllib.parse import parse_qs, quote, urlencode, urlparse
 # Immutable configuration settings
 USER_AGENT_WEB = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:161.0) Gecko/20100101 Firefox/161.0'
 APPKEY_WEB = 'hyNNqIPHHzaLzVpcICPdAdbFV8yvTsAm'
-USER_AGENT_APP = 'royal/1.82.1 (com.rccl.royalcaribbean; build:2546; android 13) okhttp/4.12.0'
+USER_AGENT_APP = 'royal/1.82.1 (com.rccl.royalcaribbean; build:2593; android 15) okhttp/4.12.1'
 APPKEY_APP = 'cdCNc04srNq4rBvKofw1aC50dsdSaPuc'
 
 # API timeout / retry behavior
