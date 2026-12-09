@@ -1940,8 +1940,18 @@ def get_voyages(
     # Get the current bookings from the servier
     brand_code = "R" if account_info.is_royal else "C"
     params = {'brand': brand_code, 'includeCheckin': 'true'}
+    
+    # Patch To Use Mobile Override
+    headers = {
+        'appkey': 'cdCNc04srNq4rBvKofw1aC50dsdSaPuc',
+        'accept': 'application/json',
+        'platform': 'android',
+        'user-agent': 'royal/1.75.0 (com.rccl.royalcaribbean; build:2546; android 13) okhttp/4.12.0',
+        'appversion': '1.75.0',
+    }
+    
     url = f'https://aws-prd.api.rccl.com/v1/profileBookings/enriched/{account_id}'
-    response = _execute_api_request(account_info, "GET", url, params=params)
+    response = _execute_api_request(account_info, "GET", url, params=params,headers=headers)
     if response is None:
         log(f"{YELLOW}Could not retrieve bookings after retries; skipping this account{RESET}")
         return
