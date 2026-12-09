@@ -56,8 +56,10 @@ from urllib.parse import parse_qs, quote, urlencode, urlparse
 # Global Constants & Variables
 ##################################
 # Immutable configuration settings
-USER_AGENT_WEB = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:159.0) Gecko/20100101 Firefox/159.0'
+USER_AGENT_WEB = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:161.0) Gecko/20100101 Firefox/161.0'
 APPKEY_WEB = 'hyNNqIPHHzaLzVpcICPdAdbFV8yvTsAm'
+USER_AGENT_APP = 'royal/1.82.1 (com.rccl.royalcaribbean; build:2546; android 13) okhttp/4.12.0'
+APPKEY_APP = 'cdCNc04srNq4rBvKofw1aC50dsdSaPuc'
 
 # API timeout / retry behavior
 # Seconds before giving up on an API call so a stalled connection cannot hang the run
@@ -176,6 +178,8 @@ BLUE = '\033[94m'        # Bright blue text, default background, normal weight
 # May not work on older/legacy terminals
 #RED = '\033[91m'         # Bright red text, default background, normal weight
 #GREEN = '\033[92m'       # Bright green text, default background, normal weight
+#YELLOW = '\033[93m'      # Bright yellow text, default background, normal weight
+#YELLOW = '\033[93m'      # Bright yellow text, default background, normal weight
 #YELLOW = '\033[93m'      # Bright yellow text, default background, normal weight
 #BLUE = '\033[94m'        # Bright blue text, default background, normal weight
 
@@ -1943,11 +1947,9 @@ def get_voyages(
     
     # Patch To Use Mobile Override
     headers = {
-        'appkey': 'cdCNc04srNq4rBvKofw1aC50dsdSaPuc',
+        'appkey': APPKEY_APP,
         'accept': 'application/json',
-        'platform': 'android',
-        'user-agent': 'royal/1.75.0 (com.rccl.royalcaribbean; build:2546; android 13) okhttp/4.12.0',
-        'appversion': '1.75.0',
+        'user-agent': USER_AGENT_APP,
     }
     
     url = f'https://aws-prd.api.rccl.com/v1/profileBookings/enriched/{account_id}'
